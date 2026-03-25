@@ -62,22 +62,20 @@ public class Employe {
     int i1 = d.isLeapYear() ? 366 : 365;
     int nbJours = 104;
 
-    switch (LocalDate.of(d.getYear(),1,1).getDayOfWeek()){
-        case THURSDAY:
-            if(d.isLeapYear()) nbJours = nbJours + 1;
-            break;
+    switch (LocalDate.of(d.getYear(),1,1).getDayOfWeek().getValue()){
+    case 4: // THURSDAY
+        if(d.isLeapYear()) nbJours = nbJours + 1;
+        break;
 
-        case FRIDAY:
-            if(d.isLeapYear()) nbJours = nbJours + 2;
-            else nbJours = nbJours + 1;
-            break;
+    case 5: // FRIDAY
+        if(d.isLeapYear()) nbJours = nbJours + 2;
+        else nbJours = nbJours + 1;
+        break;
 
-        case SATURDAY:
-            nbJours = nbJours + 1;
-            break;
-
-        default:
-            break;
+    case 6: // SATURDAY
+        nbJours = nbJours + 1;
+        break;
+}
     }
 
     int monInt = (int) Entreprise.joursFeries(d)

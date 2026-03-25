@@ -58,18 +58,32 @@ public class Employe {
         return getNbRtt(LocalDate.now());
     }
 
-    public Integer getNbRtt(LocalDate d){
-        int i1 = d.isLeapYear() ? 366 : 365;
-        int nbJours = 104;
-        switch (LocalDate.of(d.getYear(),1,1).getDayOfWeek()){
-            case THURSDAY: if(d.isLeapYear()) nbJours =  nbJours + 1; break;
-            case FRIDAY: if(d.isLeapYear()) nbJours =  nbJours + 2; else nbJours =  nbJours + 1;break;
-            case SATURDAY: nbJours = nbJours + 1; break;
-        }
-        int monInt = (int) Entreprise.joursFeries(d).stream().filter(localDate -> localDate.getDayOfWeek().getValue() <= DayOfWeek.FRIDAY.getValue()).count();
-        return (int) Math.ceil((i1 - Entreprise.NB_JOURS_MAX_FORFAIT - nbJours - Entreprise.NB_CONGES_BASE - monInt) * tempsPartiel);
+   public Integer getNbRtt(LocalDate d){
+    int i1 = d.isLeapYear() ? 366 : 365;
+    int nbJours = 104;
+
+    switch (LocalDate.of(d.getYear(),1,1).getDayOfWeek()){
+        case THURSDAY:
+            if(d.isLeapYear()) nbJours = nbJours + 1;
+            break;
+
+        case FRIDAY:
+            if(d.isLeapYear()) nbJours = nbJours + 2;
+            else nbJours = nbJours + 1;
+            break;
+
+        case SATURDAY:
+            nbJours = nbJours + 1;
+            break;
     }
 
+    int monInt = (int) Entreprise.joursFeries(d)
+            .stream()
+            .filter(localDate -> localDate.getDayOfWeek().getValue() <= DayOfWeek.FRIDAY.getValue())
+            .count();
+
+    return (int) Math.ceil((i1 - Entreprise.NB_JOURS_MAX_FORFAIT - nbJours - Entreprise.NB_CONGES_BASE - monInt) * tempsPartiel);
+}
     /**
      * Calcul de la prime annuelle selon la règle :
      * Pour les managers : Prime annuelle de base bonnifiée par l'indice prime manager

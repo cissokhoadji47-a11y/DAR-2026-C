@@ -75,6 +75,9 @@ public class Employe {
         case SATURDAY:
             nbJours = nbJours + 1;
             break;
+
+        default:
+            break;
     }
 
     int monInt = (int) Entreprise.joursFeries(d)
